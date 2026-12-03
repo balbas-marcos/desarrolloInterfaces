@@ -5,6 +5,7 @@ import java.awt.FontFormatException;
 import java.io.File;
 import java.io.IOException;
 import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 /*
@@ -25,18 +26,7 @@ public class MainGUI extends javax.swing.JFrame {
      */
     public MainGUI() {
         initComponents();
-        Font roboFont = null;
-        try {
-            roboFont = Font.createFont(Font.TRUETYPE_FONT, getClass().getResourceAsStream("/Fuentes/roboto.ttf")).deriveFont(16f);
-        } catch (FontFormatException ex) {
-            System.getLogger(MainGUI.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        } catch (IOException ex) {
-            System.getLogger(MainGUI.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        }
-        lbl_usuario.setFont(roboFont);
-        btn_salir.setFont(roboFont);
-
-        lbl_passwd.setFont(roboFont);
+        this.getRootPane().setDefaultButton(btn_iniciar_sesion);
 
     }
 
@@ -51,24 +41,26 @@ public class MainGUI extends javax.swing.JFrame {
 
         fondo = new javax.swing.JPanel();
         topBar = new javax.swing.JPanel();
-        btn_salir = new javax.swing.JButton();
+        lbl_salir = new javax.swing.JLabel();
         panelInicioSesion = new javax.swing.JPanel();
+        lbl_logo = new javax.swing.JLabel();
         panelPasswd = new javax.swing.JPanel();
         lbl_passwd = new javax.swing.JLabel();
         input_passwd = new javax.swing.JPasswordField();
         PanelUsuario = new javax.swing.JPanel();
-        input_usuario = new javax.swing.JTextField();
         lbl_usuario = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        lbl_logo = new javax.swing.JLabel();
+        input_usuario = new javax.swing.JTextField();
+        btn_iniciar_sesion = new javax.swing.JButton();
         PanelImagen = new javax.swing.JPanel();
         lbl_img_grande = new javax.swing.JLabel();
+        PanelTexto = new javax.swing.JPanel();
+        lbl_passwd1 = new javax.swing.JLabel();
+        lbl_passwd2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setAutoRequestFocus(false);
         setBackground(new java.awt.Color(0, 0, 0));
         setUndecorated(true);
-        setPreferredSize(new java.awt.Dimension(800, 500));
         setResizable(false);
 
         fondo.setBackground(new java.awt.Color(0, 0, 0));
@@ -85,129 +77,116 @@ public class MainGUI extends javax.swing.JFrame {
                 topBarMousePressed(evt);
             }
         });
+        topBar.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
-        btn_salir.setBackground(new java.awt.Color(0, 0, 0));
-        btn_salir.setForeground(new java.awt.Color(255, 255, 255));
-        btn_salir.setText("X");
-        btn_salir.setBorder(null);
-        btn_salir.setBorderPainted(false);
-        btn_salir.addMouseListener(new java.awt.event.MouseAdapter() {
+        lbl_salir.setBackground(new java.awt.Color(0, 0, 0));
+        lbl_salir.setFont(new java.awt.Font("Roboto Condensed Black", 0, 36)); // NOI18N
+        lbl_salir.setForeground(new java.awt.Color(255, 51, 102));
+        lbl_salir.setText("  X  ");
+        lbl_salir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lbl_salir.setOpaque(true);
+        lbl_salir.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lbl_salirMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                btn_salirMouseEntered(evt);
+                lbl_salirMouseEntered(evt);
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                btn_salirMouseExited(evt);
+                lbl_salirMouseExited(evt);
             }
         });
-        btn_salir.addActionListener(this::btn_salirActionPerformed);
-
-        javax.swing.GroupLayout topBarLayout = new javax.swing.GroupLayout(topBar);
-        topBar.setLayout(topBarLayout);
-        topBarLayout.setHorizontalGroup(
-            topBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(topBarLayout.createSequentialGroup()
-                .addComponent(btn_salir, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
-        );
-        topBarLayout.setVerticalGroup(
-            topBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(btn_salir, javax.swing.GroupLayout.DEFAULT_SIZE, 43, Short.MAX_VALUE)
-        );
+        topBar.add(lbl_salir);
 
         panelInicioSesion.setBackground(new java.awt.Color(0, 0, 0));
 
+        lbl_logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/solo_logo_GP.png"))); // NOI18N
+
         panelPasswd.setBackground(new java.awt.Color(0, 0, 0));
+        panelPasswd.setLayout(new java.awt.GridLayout(2, 0));
 
-        lbl_passwd.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lbl_passwd.setForeground(new java.awt.Color(255, 51, 153));
+        lbl_passwd.setFont(new java.awt.Font("Roboto Condensed Black", 1, 14)); // NOI18N
+        lbl_passwd.setForeground(new java.awt.Color(255, 51, 102));
         lbl_passwd.setText("CONTRASEÑA");
+        panelPasswd.add(lbl_passwd);
 
-        input_passwd.setBackground(new java.awt.Color(255, 204, 204));
-
-        javax.swing.GroupLayout panelPasswdLayout = new javax.swing.GroupLayout(panelPasswd);
-        panelPasswd.setLayout(panelPasswdLayout);
-        panelPasswdLayout.setHorizontalGroup(
-            panelPasswdLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelPasswdLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(panelPasswdLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbl_passwd, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(input_passwd, javax.swing.GroupLayout.PREFERRED_SIZE, 333, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(104, Short.MAX_VALUE))
-        );
-        panelPasswdLayout.setVerticalGroup(
-            panelPasswdLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelPasswdLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lbl_passwd, javax.swing.GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(input_passwd, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-        );
+        input_passwd.setBackground(new java.awt.Color(255, 204, 255));
+        input_passwd.setForeground(new java.awt.Color(153, 153, 153));
+        input_passwd.setText("Contraseña");
+        input_passwd.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                input_passwdMouseClicked(evt);
+            }
+        });
+        input_passwd.addActionListener(this::input_passwdActionPerformed);
+        panelPasswd.add(input_passwd);
 
         PanelUsuario.setBackground(new java.awt.Color(0, 0, 0));
+        PanelUsuario.setLayout(new java.awt.GridLayout(2, 0, 0, 4));
 
-        input_usuario.setBackground(new java.awt.Color(255, 204, 204));
-        input_usuario.setToolTipText("");
-
-        lbl_usuario.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        lbl_usuario.setForeground(new java.awt.Color(255, 51, 153));
+        lbl_usuario.setFont(new java.awt.Font("Roboto Condensed Black", 0, 14)); // NOI18N
+        lbl_usuario.setForeground(new java.awt.Color(255, 51, 102));
         lbl_usuario.setText("USUARIO");
+        PanelUsuario.add(lbl_usuario);
 
-        javax.swing.GroupLayout PanelUsuarioLayout = new javax.swing.GroupLayout(PanelUsuario);
-        PanelUsuario.setLayout(PanelUsuarioLayout);
-        PanelUsuarioLayout.setHorizontalGroup(
-            PanelUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelUsuarioLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(PanelUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbl_usuario, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(input_usuario, javax.swing.GroupLayout.PREFERRED_SIZE, 330, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        PanelUsuarioLayout.setVerticalGroup(
-            PanelUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelUsuarioLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lbl_usuario, javax.swing.GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(input_usuario, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-        );
+        input_usuario.setBackground(new java.awt.Color(255, 204, 255));
+        input_usuario.setForeground(new java.awt.Color(153, 153, 153));
+        input_usuario.setText("Ingrese su nombre de usuario");
+        input_usuario.setToolTipText("");
+        input_usuario.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                input_usuarioMouseClicked(evt);
+            }
+        });
+        input_usuario.addActionListener(this::input_usuarioActionPerformed);
+        PanelUsuario.add(input_usuario);
 
-        jButton1.setText("INCIAR SESIÓN");
-
-        lbl_logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/solo_logo_GP.png"))); // NOI18N
+        btn_iniciar_sesion.setBackground(new java.awt.Color(255, 51, 102));
+        btn_iniciar_sesion.setFont(new java.awt.Font("Roboto Condensed Black", 0, 12)); // NOI18N
+        btn_iniciar_sesion.setForeground(new java.awt.Color(255, 255, 255));
+        btn_iniciar_sesion.setText("INCIAR SESIÓN");
+        btn_iniciar_sesion.setContentAreaFilled(false);
+        btn_iniciar_sesion.setOpaque(true);
+        btn_iniciar_sesion.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btn_iniciar_sesionMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btn_iniciar_sesionMouseExited(evt);
+            }
+        });
+        btn_iniciar_sesion.addActionListener(this::btn_iniciar_sesionActionPerformed);
+        btn_iniciar_sesion.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                btn_iniciar_sesionKeyPressed(evt);
+            }
+        });
 
         javax.swing.GroupLayout panelInicioSesionLayout = new javax.swing.GroupLayout(panelInicioSesion);
         panelInicioSesion.setLayout(panelInicioSesionLayout);
         panelInicioSesionLayout.setHorizontalGroup(
             panelInicioSesionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(PanelUsuario, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 357, Short.MAX_VALUE)
+            .addComponent(panelPasswd, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(panelInicioSesionLayout.createSequentialGroup()
+                .addContainerGap()
                 .addGroup(panelInicioSesionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(panelInicioSesionLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(panelInicioSesionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(PanelUsuario, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(panelPasswd, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                    .addGroup(panelInicioSesionLayout.createSequentialGroup()
-                        .addGap(16, 16, 16)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btn_iniciar_sesion, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lbl_logo))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         panelInicioSesionLayout.setVerticalGroup(
             panelInicioSesionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelInicioSesionLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(27, 27, 27)
                 .addComponent(lbl_logo)
-                .addGap(45, 45, 45)
-                .addComponent(PanelUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(panelPasswd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(23, 23, 23))
+                .addGap(55, 55, 55)
+                .addComponent(PanelUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(panelPasswd, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(27, 27, 27)
+                .addComponent(btn_iniciar_sesion, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(45, Short.MAX_VALUE))
         );
 
         PanelImagen.setBackground(new java.awt.Color(0, 0, 0));
@@ -220,15 +199,49 @@ public class MainGUI extends javax.swing.JFrame {
         PanelImagenLayout.setHorizontalGroup(
             PanelImagenLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelImagenLayout.createSequentialGroup()
-                .addComponent(lbl_img_grande, javax.swing.GroupLayout.PREFERRED_SIZE, 364, Short.MAX_VALUE)
+                .addComponent(lbl_img_grande, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
         PanelImagenLayout.setVerticalGroup(
             PanelImagenLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelImagenLayout.createSequentialGroup()
-                .addContainerGap(102, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(lbl_img_grande)
                 .addContainerGap())
+        );
+
+        PanelTexto.setBackground(new java.awt.Color(0, 0, 0));
+
+        lbl_passwd1.setFont(new java.awt.Font("Roboto Condensed Black", 1, 48)); // NOI18N
+        lbl_passwd1.setForeground(new java.awt.Color(255, 51, 102));
+        lbl_passwd1.setText("Paradise");
+
+        lbl_passwd2.setFont(new java.awt.Font("Roboto Condensed Black", 1, 48)); // NOI18N
+        lbl_passwd2.setForeground(new java.awt.Color(255, 51, 102));
+        lbl_passwd2.setText("Gamers");
+
+        javax.swing.GroupLayout PanelTextoLayout = new javax.swing.GroupLayout(PanelTexto);
+        PanelTexto.setLayout(PanelTextoLayout);
+        PanelTextoLayout.setHorizontalGroup(
+            PanelTextoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PanelTextoLayout.createSequentialGroup()
+                .addGroup(PanelTextoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(PanelTextoLayout.createSequentialGroup()
+                        .addGap(94, 94, 94)
+                        .addComponent(lbl_passwd1, javax.swing.GroupLayout.PREFERRED_SIZE, 232, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(PanelTextoLayout.createSequentialGroup()
+                        .addGap(110, 110, 110)
+                        .addComponent(lbl_passwd2, javax.swing.GroupLayout.PREFERRED_SIZE, 205, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(104, Short.MAX_VALUE))
+        );
+        PanelTextoLayout.setVerticalGroup(
+            PanelTextoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelTextoLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lbl_passwd2, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lbl_passwd1, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(67, 67, 67))
         );
 
         javax.swing.GroupLayout fondoLayout = new javax.swing.GroupLayout(fondo);
@@ -237,23 +250,30 @@ public class MainGUI extends javax.swing.JFrame {
             fondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, fondoLayout.createSequentialGroup()
                 .addGap(44, 44, 44)
-                .addComponent(panelInicioSesion, javax.swing.GroupLayout.PREFERRED_SIZE, 351, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(PanelImagen, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(panelInicioSesion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(fondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(fondoLayout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(PanelImagen, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addContainerGap())
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, fondoLayout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(PanelTexto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(35, 35, 35))))
             .addComponent(topBar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         fondoLayout.setVerticalGroup(
             fondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(fondoLayout.createSequentialGroup()
                 .addComponent(topBar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(fondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(fondoLayout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(panelInicioSesion, javax.swing.GroupLayout.PREFERRED_SIZE, 386, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(65, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, fondoLayout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(panelInicioSesion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap())
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, fondoLayout.createSequentialGroup()
+                        .addComponent(PanelTexto, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(PanelImagen, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(19, 19, 19))))
         );
@@ -286,21 +306,78 @@ public class MainGUI extends javax.swing.JFrame {
         this.setLocation(x - x_mouse, y - y_mouse);
     }//GEN-LAST:event_topBarMouseDragged
 
-    private void btn_salirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_salirActionPerformed
-        System.exit(0);
-    }//GEN-LAST:event_btn_salirActionPerformed
-
-    private void btn_salirMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_salirMouseEntered
-        btn_salir.setBackground(Color.white);
-        btn_salir.setForeground(Color.red);
-    }//GEN-LAST:event_btn_salirMouseEntered
-
-    private void btn_salirMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_salirMouseExited
+    private void input_usuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_input_usuarioActionPerformed
         // TODO add your handling code here:
-        btn_salir.setBackground(Color.black);
-        btn_salir.setForeground(Color.red);
+    }//GEN-LAST:event_input_usuarioActionPerformed
 
-    }//GEN-LAST:event_btn_salirMouseExited
+    private void lbl_salirMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lbl_salirMouseEntered
+        // TODO add your handling code here:
+        lbl_salir.setBackground(Color.WHITE);
+        lbl_salir.setForeground(new Color(255, 51, 102));
+    }//GEN-LAST:event_lbl_salirMouseEntered
+
+    private void lbl_salirMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lbl_salirMouseClicked
+        // TODO add your handling code here:
+        int respuesta = JOptionPane.showConfirmDialog(this, "Deseas salir de aqui?", "confirmar salida", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        if (respuesta == JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
+    }//GEN-LAST:event_lbl_salirMouseClicked
+
+    private void lbl_salirMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lbl_salirMouseExited
+        // TODO add your handling code here:
+        lbl_salir.setBackground(Color.black);
+        lbl_salir.setForeground(new Color(255, 51, 102));
+    }//GEN-LAST:event_lbl_salirMouseExited
+
+    private void btn_iniciar_sesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_iniciar_sesionActionPerformed
+        // TODO add your handling code here:
+        char[] passwd = input_passwd.getPassword();
+        String passwdString = new String(passwd);
+        JOptionPane mensajePane = new JOptionPane();
+        mensajePane.showMessageDialog(this, "Datos del login:\nUsuario:" + input_usuario.getText() + "\nPassword: " + passwdString, "Mensaje", JOptionPane.INFORMATION_MESSAGE);
+
+    }//GEN-LAST:event_btn_iniciar_sesionActionPerformed
+
+    private void input_passwdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_input_passwdActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_input_passwdActionPerformed
+
+    private void btn_iniciar_sesionMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_iniciar_sesionMouseEntered
+        // TODO add your handling code here:
+        btn_iniciar_sesion.setBackground(Color.WHITE);
+        btn_iniciar_sesion.setForeground(new Color(255, 51, 102));
+        String usuario = input_usuario.getText().trim();
+        char[] passwd = input_passwd.getPassword();
+        String passwdString = new String(passwd);
+        boolean usuarioValido = !usuario.isEmpty() && !usuario.equals("Ingrese su nombre de usuario");
+        boolean passwdValida = passwd.length > 0 && !passwdString.equals("Contraseña");
+
+        boolean formularioValido = usuarioValido && passwdValida;
+        btn_iniciar_sesion.setEnabled(formularioValido);
+
+    }//GEN-LAST:event_btn_iniciar_sesionMouseEntered
+
+    private void btn_iniciar_sesionMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_iniciar_sesionMouseExited
+        // TODO add your handling code here:
+        btn_iniciar_sesion.setBackground(new Color(255, 51, 102));
+        btn_iniciar_sesion.setForeground(Color.WHITE);
+    }//GEN-LAST:event_btn_iniciar_sesionMouseExited
+
+    private void input_usuarioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_input_usuarioMouseClicked
+        // TODO add your handling code here:
+        input_usuario.setText("");
+    }//GEN-LAST:event_input_usuarioMouseClicked
+
+    private void input_passwdMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_input_passwdMouseClicked
+        // TODO add your handling code here:
+        input_passwd.setText("");
+
+    }//GEN-LAST:event_input_passwdMouseClicked
+
+    private void btn_iniciar_sesionKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btn_iniciar_sesionKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btn_iniciar_sesionKeyPressed
 
     /**
      * @param args the command line arguments
@@ -327,17 +404,21 @@ public class MainGUI extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new MainGUI().setVisible(true));
     }
 
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel PanelImagen;
+    private javax.swing.JPanel PanelTexto;
     private javax.swing.JPanel PanelUsuario;
-    private javax.swing.JButton btn_salir;
+    private javax.swing.JButton btn_iniciar_sesion;
     private javax.swing.JPanel fondo;
     private javax.swing.JPasswordField input_passwd;
     private javax.swing.JTextField input_usuario;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel lbl_img_grande;
     private javax.swing.JLabel lbl_logo;
     private javax.swing.JLabel lbl_passwd;
+    private javax.swing.JLabel lbl_passwd1;
+    private javax.swing.JLabel lbl_passwd2;
+    private javax.swing.JLabel lbl_salir;
     private javax.swing.JLabel lbl_usuario;
     private javax.swing.JPanel panelInicioSesion;
     private javax.swing.JPanel panelPasswd;
