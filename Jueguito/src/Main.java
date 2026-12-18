@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
-package ejercicio8;
+
 
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
@@ -11,7 +11,7 @@ import javax.swing.SwingUtilities;
  *
  * @author Alumno Mañana
  */
-public class Ejercicio8 {
+public class Main {
 
     /**
      * @param args the command line arguments

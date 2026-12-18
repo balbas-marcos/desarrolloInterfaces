@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package ejercicio8;
+
 
 import java.awt.Color;
 import java.awt.Graphics;
@@ -11,9 +11,9 @@ import java.awt.Graphics;
  *
  * @author Alumno Mañana
  */
-public class Square {
-    private int xPos = 50;
-    private int yPos = 50;
+public class Snake {
+    private int xPos = 40;
+    private int yPos = 40;
     private int width = 20; 
     private int height = 20;
 
@@ -51,7 +51,7 @@ public class Square {
     
     
     public void paintSquare (Graphics g){
-        g.setColor(Color.blue);
+        g.setColor(Color.decode("#00752d"));
         g.fillRect(xPos, yPos, width, height);
     }
 }
