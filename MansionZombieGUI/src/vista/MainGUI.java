@@ -131,7 +131,7 @@ public class MainGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
         JuegoGUI pantallaJuego = new JuegoGUI();
         switch (btn_dificultad.getSelectedItem().toString().trim()) {
-            case "FÁCIL" -> pantallaJuego.setEnabled(rootPaneCheckingEnabled);
+            case "FÁCIL" -> pantallaJuego.setEnabled(true);
             case "MEDIO" -> new Juego(7) ;
             case "DIFÍCIL" -> new Juego(10);
             default -> throw new AssertionError();
