@@ -1,6 +1,6 @@
 package vista;
 import javax.swing.JOptionPane;
-import modelo.Juego
+import modelo.Juego;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -21,6 +21,8 @@ public class MainGUI extends javax.swing.JFrame {
      */
     public MainGUI() {
         initComponents();
+        // El combo necesita un UI propio: con Nimbus, setBackground no se ve.
+        // Va aquí y no en initComponents() para que el diseñador no lo borre.
     }
 
     /**
@@ -48,23 +50,45 @@ public class MainGUI extends javax.swing.JFrame {
         botones.setOpaque(false);
         botones.setLayout(new java.awt.GridLayout(4, 2, 0, 10));
 
+        btn_jugar.setBackground(new java.awt.Color(102, 0, 0));
+        btn_jugar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btn_jugar.setForeground(new java.awt.Color(153, 153, 0));
         btn_jugar.setText("JUGAR");
+        btn_jugar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 0), 3));
         btn_jugar.addActionListener(this::btn_jugarActionPerformed);
         botones.add(btn_jugar);
 
+        btn_cargar_partida.setBackground(new java.awt.Color(102, 0, 0));
+        btn_cargar_partida.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btn_cargar_partida.setForeground(new java.awt.Color(153, 153, 0));
         btn_cargar_partida.setText("CARGAR PARTIDA");
+        btn_cargar_partida.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 0), 3));
         btn_cargar_partida.addActionListener(this::btn_cargar_partidaActionPerformed);
         botones.add(btn_cargar_partida);
 
+        btn_historico.setBackground(new java.awt.Color(102, 0, 0));
+        btn_historico.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btn_historico.setForeground(new java.awt.Color(153, 153, 0));
         btn_historico.setText("HISTORICO");
+        btn_historico.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 0), 3));
         botones.add(btn_historico);
 
+        btn_salir.setBackground(new java.awt.Color(102, 0, 0));
+        btn_salir.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btn_salir.setForeground(new java.awt.Color(153, 153, 0));
         btn_salir.setText("SALIR");
+        btn_salir.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 0), 3));
         btn_salir.addActionListener(this::btn_salirActionPerformed);
         botones.add(btn_salir);
 
+        btn_dificultad.setBackground(new java.awt.Color(102, 51, 0));
+        btn_dificultad.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btn_dificultad.setForeground(new java.awt.Color(153, 153, 0));
         btn_dificultad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "FÁCIL", "MEDIO", "DIFÍCIL" }));
         btn_dificultad.setToolTipText("MODO DE DIFICULTAD");
+        btn_dificultad.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 0), 3));
+        btn_dificultad.setDebugGraphicsOptions(javax.swing.DebugGraphics.NONE_OPTION);
+        btn_dificultad.setOpaque(true);
         btn_dificultad.addActionListener(this::btn_dificultadActionPerformed);
 
         TopBar.setOpaque(false);
@@ -96,21 +120,21 @@ public class MainGUI extends javax.swing.JFrame {
             FondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(TopBar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(FondoLayout.createSequentialGroup()
-                .addGap(302, 302, 302)
-                .addComponent(botones, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(338, 338, 338)
+                .addComponent(botones, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(64, 64, 64)
                 .addComponent(btn_dificultad, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(175, Short.MAX_VALUE))
+                .addContainerGap(114, Short.MAX_VALUE))
         );
         FondoLayout.setVerticalGroup(
             FondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(FondoLayout.createSequentialGroup()
                 .addComponent(TopBar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(128, 128, 128)
+                .addGap(186, 186, 186)
                 .addGroup(FondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(botones, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(botones, javax.swing.GroupLayout.PREFERRED_SIZE, 256, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btn_dificultad, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(162, Short.MAX_VALUE))
+                .addContainerGap(26, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -131,7 +155,7 @@ public class MainGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
         JuegoGUI pantallaJuego = new JuegoGUI();
         switch (btn_dificultad.getSelectedItem().toString().trim()) {
-            case "FÁCIL" -> pantallaJuego.setEnabled(true);
+            case "FÁCIL" -> pantallaJuego.setVisible(true);
             case "MEDIO" -> new Juego(7) ;
             case "DIFÍCIL" -> new Juego(10);
             default -> throw new AssertionError();

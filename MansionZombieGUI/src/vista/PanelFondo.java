@@ -20,7 +20,7 @@ public class PanelFondo extends JPanel {
     private final Image imagen;
 
     public PanelFondo() {
-        this("/img/fondo_pantalla_inicio.jpg");
+        this("/img/fondo_pantalla_inicio.png");
     }
 
     public PanelFondo(String rutaRecurso) {
